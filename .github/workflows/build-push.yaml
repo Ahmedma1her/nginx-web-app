@@ -3,6 +3,10 @@ run-name: build and push docker image
 
 on:
   workflow_dispatch:
+    inputs:
+      image-version:
+        type: string
+        required: true
 
 jobs:
   build-push:
@@ -23,4 +27,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ahmedma1her/nginx-app:v1
+          tags: ahmedma1her/nginx-app:${{inputs.image-version }}
